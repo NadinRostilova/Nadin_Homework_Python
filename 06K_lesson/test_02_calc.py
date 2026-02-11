@@ -12,7 +12,7 @@ def test_slow_calc():
         delay = wait.until(EC.presence_of_element_located((By.ID, "delay")))
         delay.clear()
         delay.send_keys("45")
-
+          
         wait.until(EC.element_to_be_clickable((By.XPATH, "//span[text()='7']"))).click()
         wait.until(EC.element_to_be_clickable((By.XPATH, "//span[text()='+']"))).click()
         wait.until(EC.element_to_be_clickable((By.XPATH, "//span[text()='8']"))).click()
@@ -22,6 +22,6 @@ def test_slow_calc():
         result_text = driver.find_element(By.CLASS_NAME, "screen").text
 
         assert result_text == "15"
-
+    finally:
         driver.quit()
 

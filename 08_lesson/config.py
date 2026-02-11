@@ -1,0 +1,2 @@
+BASE_URL = "https://yougile.com/api-v2"
+
