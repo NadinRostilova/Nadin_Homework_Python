@@ -8,20 +8,29 @@ from webdriver_manager.chrome import ChromeDriverManager
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 
 try:
-    driver.get(
-        "https://bonigarcia.dev/selenium-webdriver-java/loading-images.html")
-    print("Страница загружена")
-    # Ждем появления картинки с id="award"
-    award_img = WebDriverWait(driver, 20).until(
-        EC.presence_of_element_located((By.ID, "award"))
+    driver.get("https://bonigarcia.dev/selenium-webdriver-java/loading-images.html")  
+    
+    # Ждём появления всех 4 картинок в контейнере
+    images = WebDriverWait(driver, 10).until(
+        lambda d: d.find_elements(By.CSS_SELECTOR, "#image-container img") and len(d.find_elements(By.CSS_SELECTOR, "#image-container img")) >= 4
     )
-    # Ждем полной загрузки картинки, проверяя атрибут complete
-    WebDriverWait(driver, 20).until(
-        lambda driver: award_img.get_attribute("complete") in ["true", True]
+    
+    # Получаем список картинок
+    imgs = driver.find_elements(By.CSS_SELECTOR, "#image-container img")
+    
+    # Ждем, пока третья картинка полностью загрузится
+    third_img = imgs[2]
+    WebDriverWait(driver, 10).until(
+        lambda d: third_img.get_attribute("complete") == "true" or third_img.get_attribute("complete") is True
     )
-    src_value = award_img.get_attribute("src")
-    print(f'Значение атрибута src у картинки с id="award": {src_value}')
+    
+    # Выводим src третьей картинки
+    src_value = third_img.get_attribute("src")
+    print(f"Значение src третьей картинки: {src_value}")
+
 except Exception as e:
-    print(f"Произошла ошибка: {e}")
+    print(f"Ошибка: {e}")
+
 finally:
     driver.quit()
+
